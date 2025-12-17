@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bajo el sol pidiendo a la Luna</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0f0c29;
+            color: #e2e8f0;
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Fondo dinámico del cielo */
+        .sky-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #2c2a4a 0%, #0f0c29 100%);
+            z-index: -2;
+        }
+
+        /* El efecto de Eclipse */
+        .eclipse-container {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            z-index: -1;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .sun-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(255,223,128,0.8) 0%, rgba(255,160,50,0.4) 40%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: pulse-glow 8s infinite alternate;
+        }
+
+        .moon-shadow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 318px;
+            height: 318px;
+            background-color: #0f0c29;
+            border-radius: 50%;
+            box-shadow: inset -20px -20px 60px rgba(0,0,0,0.8);
+        }
+
+        .corona {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            box-shadow: 0 0 30px 5px rgba(255, 255, 255, 0.3);
+            opacity: 0.5;
+        }
+
+        /* Partículas de polvo (Dust motes) */
+        .dust {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        /* Tarjeta de cristal */
+        .glass-card {
+            background: rgba(20, 20, 35, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Animaciones */
+        @keyframes pulse-glow {
+            0% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.8s; }
+        .delay-3 { animation-delay: 1.5s; }
+        .delay-4 { animation-delay: 2.2s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        
+        /* Estilo para versos destacados */
+        .highlight {
+            color: #ffd700; /* Dorado pálido */
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+
+    <!-- Fondo -->
+    <div class="sky-background"></div>
+
+    <!-- Elemento Eclipse Decorativo -->
+    <div class="eclipse-container">
+        <div class="sun-glow"></div>
+        <div class="corona"></div>
+        <div class="moon-shadow"></div>
+    </div>
+
+    <!-- Partículas de polvo (generadas con JS para aleatoriedad) -->
+    <div id="particles-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Contenido del Poema -->
+    <div class="glass-card relative z-10 max-w-2xl w-full p-8 md:p-12 rounded-lg text-center fade-in-up my-auto">
+        
+        <header class="mb-10 border-b border-gray-600 pb-6">
+            <h1 class="font-cinzel text-3xl md:text-5xl font-semibold tracking-widest text-white mb-2">Bajo el sol pidiendo a la Luna</h1>
+            <p class="text-gray-400 italic text-sm md:text-base">Autor: Vásquez Lozano G</p>
+        </header>
+
+        <div class="space-y-8 text-lg md:text-2xl leading-relaxed text-gray-200">
+            
+            <!-- Estrofa 1 -->
+            <div class="fade-in-up delay-1">
+                <p>Afuera el mundo tiene el descaro de ser perfecto.</p>
+                <p>Dicen <span class="italic text-gray-400">"mira qué bonito día"</span>,</p>
+                <p>y el sol entra por la ventana como un insulto,</p>
+                <p>iluminando el polvo en los muebles y el vacío en la cama,</p>
+                <p>haciendo visible todo lo que ya no tocas.</p>
+            </div>
+
+            <!-- Estrofa 2 -->
+            <div class="fade-in-up delay-2 mt-8">
+                <p>Y ante tanta luz que me sobra, me desarmo.</p>
+                <p>Porque, ¿de qué me sirve estar entero si no estás?</p>
+                <p>Por eso te lo entrego todo, ya sin miedo:</p>
+                <p class="font-semibold text-white mt-4 italic">Te regalo mis piernas, que ya están cansadas de caminar sin rumbo.</p>
+                <p class="font-semibold text-white italic">Te regalo mis ojos, porque me duele ver tanta belleza si tú no la miras.</p>
+            </div>
+
+            <!-- Estrofa 3 -->
+            <div class="fade-in-up delay-3 mt-8">
+                <p>Toma mi aliento, toma mi vida, úsala de almohada si quieres descansar.</p>
+                <p>Yo me quedo aquí, esperando a que caiga la tarde.</p>
+                <p>Rogándole al único testigo que me entiende:</p>
+            </div>
+
+            <!-- Estrofa 4 (Final) -->
+            <div class="fade-in-up delay-4 mt-10">
+                <p class="text-3xl font-cinzel text-white mb-4 block highlight">Luna, no me abandones más.</p>
+                <p>Abrázame tú, que el sol de este bonito día</p>
+                <p>solo sabe quemarme con tu ausencia.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Generar partículas de "polvo" aleatorias
+        const container = document.getElementById('particles-container');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('dust');
+            const size = Math.random() * 3 + 1; // Tamaño entre 1px y 4px
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.top = `${Math.random() * 100}vh`;
+            particle.style.animationDuration = `${Math.random() * 15 + 10}s`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            container.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
